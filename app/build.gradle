@@ -1,5 +1,6 @@
 plugins {
     id 'application'
+    id 'org.jetbrains.kotlin.jvm'
 }
 
 repositories {
@@ -9,6 +10,7 @@ repositories {
 dependencies {
     testImplementation libs.junit.jupiter
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk8"
 }
 
 // Compile for Java 17 on any installed JDK 17 or newer.
@@ -30,4 +32,7 @@ tasks.named('test') {
     testLogging {
         events 'passed', 'failed', 'skipped'
     }
+}
+kotlin {
+    jvmToolchain(24)
 }

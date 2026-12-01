@@ -32,7 +32,7 @@ public class ConsoleMoveSource implements MoveSource {
             try {
                 return parse(line);
             } catch (IllegalArgumentException e) {
-                out.println("Please type two numbers, like: 2 3");
+                out.println("Please type two numbers with a space in between, like: 2 3");
             }
         }
     }
